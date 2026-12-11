@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "winget not found. Install Microsoft App Installer." }
+$winget = Get-Command winget -ErrorAction SilentlyContinue
 
 $pythonOk = $false
 try {
@@ -7,6 +7,7 @@ try {
   if ($LASTEXITCODE -eq 0 -and $v -match "^3 14") { $pythonOk = $true }
 } catch {}
 if (-not $pythonOk) {
+  if (-not $winget) { throw "Python 3.14 is missing and winget is unavailable. Install 64-bit Python 3.14 manually, enable the Python launcher, reopen PowerShell, and rerun setup.bat." }
   Write-Host "Installing Python 3.14..."
   & winget install --id Python.Python.3.14 --exact --silent --accept-package-agreements --accept-source-agreements
   if ($LASTEXITCODE -ne 0) { throw "Python installation failed. Install 64-bit Python 3.14 from python.org and retry." }
@@ -20,6 +21,7 @@ try {
   }
 } catch {}
 if (-not $javaOk) {
+  if (-not $winget) { throw "Java 17 is missing and winget is unavailable. Install Eclipse Temurin JDK 17 manually, reopen PowerShell, and rerun setup.bat." }
   Write-Host "Installing Eclipse Temurin JDK 17..."
   & winget install --id EclipseAdoptium.Temurin.17.JDK --exact --silent --accept-package-agreements --accept-source-agreements
   if ($LASTEXITCODE -ne 0) { throw "JDK installation failed. Install Temurin JDK 17 and retry." }
