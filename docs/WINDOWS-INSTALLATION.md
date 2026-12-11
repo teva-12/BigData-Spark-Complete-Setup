@@ -23,4 +23,12 @@ In Jupyter, choose the **Python (BigData Spark)** kernel. Start with `notebooks/
 Python packages are installed only in this repository's `.venv`. Setup does not replace system Python or Java. If an existing `.venv` was created with a different Python version, setup stops safely. Run `cleanup.bat` only from this repository folder if you intend to remove that local environment.
 
 ## Hadoop on Windows
-This repository configures Spark local mode, not a Hadoop cluster. Apache does not publish official Windows `winutils.exe` binaries. This project deliberately does not ship or silently download third-party EXE/DLL files. Some Hadoop filesystem operations on Windows may require native helpers. Prefer WSL2/Linux or a maintained container when your coursework requires those behaviors. If an instructor mandates a specific Windows build, obtain it from a trusted maintainer and verify its provenance and checksum.
+This repository configures Spark local mode, not a Hadoop cluster. Apache does not publish official Windows `winutils.exe` binaries. This project deliberately does not ship or silently download third-party EXE/DLL files. Some Hadoop filesystem operations on Windows may require native helpers. This project does not provide or download them. If you already obtained a compatible, trusted helper build and placed its files (including `winutils.exe` and the required DLLs) in `C:\\hadoop\\bin`, the notebooks automatically set `HADOOP_HOME` to `C:\\hadoop` and add `C:\\hadoop\\bin` to the process PATH when that folder exists. Alternatively, set them in PowerShell before launching Jupyter:
+
+```powershell
+$env:HADOOP_HOME = "C:\\hadoop"
+$env:PATH = "C:\\hadoop\\bin;$env:PATH"
+jupyter lab
+```
+
+Do not download binaries from untrusted sources. Prefer WSL2/Linux or a maintained container when your coursework requires Hadoop-native filesystem behavior.
