@@ -1,0 +1,14 @@
+{
+  "platform": "Windows 10/11 x64",
+  "python": "3.12",
+  "java": "Eclipse Temurin JDK 17",
+  "pyspark": "4.0.1",
+  "jupyterlab": "4.4.10",
+  "ipykernel": "6.30.1",
+  "spark_mode": "local[*]",
+  "notes": [
+    "Pinned baseline for repeatable student environments.",
+    "This is a local Spark learning environment, not a Hadoop cluster.",
+    "Third-party Windows Hadoop native binaries are not bundled or downloaded."
+  ]
+}
