@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: windows-spark-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -15,10 +19,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -36,6 +40,7 @@ jobs:
           $env:PYSPARK_PYTHON = (Get-Command python).Source
           $env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
           "PYSPARK_PYTHON=$env:PYSPARK_PYTHON" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "PYSPARK_DRIVER_PYTHON=$env:PYSPARK_DRIVER_PYTHON" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Verify Spark RDD, DataFrame, and SQL
         shell: pwsh
