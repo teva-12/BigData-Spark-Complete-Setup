@@ -4,7 +4,7 @@
 
 **Do I need Docker?** No, not for the native Windows setup.
 
-**Why Python 3.12?** It is the pinned Python baseline for this reproducible student environment.
+**Why Python 3.14?** It is the pinned Python baseline used by the setup scripts and verified by the Windows CI workflow.
 
 **Why Java 17?** It is the JDK baseline selected for this Spark setup.
 
