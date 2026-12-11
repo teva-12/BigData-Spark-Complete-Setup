@@ -4,14 +4,23 @@ $python = "$root\.venv\Scripts\python.exe"
 if (-not (Test-Path $python)) { throw "Virtual environment not found. Run setup.bat first." }
 Write-Host "Python:"
 & $python --version
+if ($LASTEXITCODE -ne 0) { throw "The project Python interpreter could not start." }
 if (-not (Get-Command java -ErrorAction SilentlyContinue)) { throw "Java is not on PATH. Open a new terminal or install JDK 17." }
+$javaText = (& java -version 2>&1 | Out-String)
+if ($javaText -notmatch 'version "17\.') { throw "Java 17 is required. Detected: $javaText" }
 Write-Host "Java:"
-& java -version
+Write-Host $javaText
+
+# Spark must launch Python workers with the same interpreter as the driver.
+$env:PYSPARK_PYTHON = $python
+$env:PYSPARK_DRIVER_PYTHON = $python
+
 $test = @'
 import sys, pyspark
 from pyspark.sql import SparkSession
 print("Python:", sys.version.split()[0])
 print("PySpark:", pyspark.__version__)
+print("Worker Python:", __import__("os").environ.get("PYSPARK_PYTHON"))
 spark = SparkSession.builder.master("local[2]").appName("BigDataSetupVerification").config("spark.ui.enabled", "false").getOrCreate()
 try:
     result = spark.sparkContext.parallelize([1, 2, 3, 4]).map(lambda n: n * 2).collect()
