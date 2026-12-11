@@ -3,8 +3,8 @@
 ## winget not found
 Install/update **App Installer** from Microsoft Store, open a new terminal, and retry.
 
-## Python 3.12 missing
-Run `py -0p`. Install 64-bit Python 3.12 and enable the Python launcher, then rerun setup.
+## Python 3.14 missing
+Run `py -0p`. Install 64-bit Python 3.14 and enable the Python launcher, then rerun setup.
 
 ## Setup says Python or Java is not visible
 After winget installs software, the current PowerShell window may not have the updated PATH. Close all PowerShell windows, open a new one, return to the repository folder, and run `setup.bat` again.
