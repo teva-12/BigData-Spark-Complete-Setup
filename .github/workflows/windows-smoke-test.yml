@@ -1,0 +1,50 @@
+name: Windows Spark smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  spark-smoke-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r config/requirements.txt
+
+      - name: Verify Spark RDD, DataFrame, and SQL
+        shell: pwsh
+        run: |
+          $test = @'
+          from pyspark.sql import SparkSession
+          spark = SparkSession.builder.master("local[2]").appName("CI").config("spark.ui.enabled", "false").getOrCreate()
+          try:
+              assert spark.sparkContext.parallelize([1, 2, 3]).map(lambda x: x * 2).collect() == [2, 4, 6]
+              df = spark.createDataFrame([(1, "a"), (2, "b")], ["id", "name"])
+              assert df.count() == 2
+              df.createOrReplaceTempView("items")
+              assert spark.sql("SELECT COUNT(*) AS n FROM items").first()["n"] == 2
+              print("RDD, DataFrame, and Spark SQL checks passed.")
+          finally:
+              spark.stop()
+          '@
+          Set-Content -Path smoke_test.py -Value $test
+          python smoke_test.py
