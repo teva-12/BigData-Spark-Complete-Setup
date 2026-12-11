@@ -1,12 +1,12 @@
 # Windows installation
 
-Run `setup.bat` from the repository root. It uses winget to install Python 3.14 and Eclipse Temurin JDK 17, creates a local `.venv`, installs dependencies, registers a Jupyter kernel, and tests Spark RDD, DataFrame, and SQL operations.
+Run `setup.bat` from the repository root. If Python 3.14 or Eclipse Temurin JDK 17 is missing, setup uses winget to install it. If both are already installed, winget is not required. Setup then creates a local `.venv`, installs dependencies, registers a Jupyter kernel, and tests Spark RDD, DataFrame, and SQL operations.
 
 ## Manual prerequisites
 If winget is unavailable:
 1. Install 64-bit Python 3.14 from https://www.python.org/downloads/ and enable the Python launcher.
 2. Install Eclipse Temurin JDK 17 from https://adoptium.net/temurin/releases/?version=17.
-3. Open a new PowerShell window and rerun `setup.bat`.
+3. Open a new PowerShell window and rerun `setup.bat`. The setup script will use these installed prerequisites without requiring winget.
 
 ## Launch Jupyter
 ```powershell
