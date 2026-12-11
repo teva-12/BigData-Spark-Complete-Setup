@@ -14,7 +14,7 @@ cd BigData-Spark-Complete-Setup
 .\setup.bat
 ```
 
-The setup installs Python 3.12 and Eclipse Temurin JDK 17 when missing, creates a project-local `.venv`, installs pinned PySpark/Jupyter dependencies, registers a Jupyter kernel, and runs RDD, DataFrame, and Spark SQL checks. If Python or Java was just installed and is not visible yet, close PowerShell, open a new window, and rerun `setup.bat`.
+The setup installs Python 3.14 and Eclipse Temurin JDK 17 when missing, creates a project-local `.venv`, installs pinned PySpark/Jupyter dependencies, registers a Jupyter kernel, and runs RDD, DataFrame, and Spark SQL checks. If Python or Java was just installed and is not visible yet, close PowerShell, open a new window, and rerun `setup.bat`.
 
 Run `verify.bat` any time to validate the project environment. Start Jupyter Lab with:
 
@@ -27,7 +27,7 @@ Choose the **Python (BigData Spark)** kernel and start with `notebooks/00-enviro
 
 ## Isolation and version policy
 
-All Python packages are installed inside this repository's `.venv`; the setup does not modify another Python environment. It does not change system-wide Python or Java versions. If an existing `.venv` uses a different Python version, setup stops instead of deleting or replacing it. The pinned baseline is Python 3.12, Java 17, and PySpark 4.0.1.
+All Python packages are installed inside this repository's `.venv`; the setup does not modify another Python environment. It does not change system-wide Python or Java versions. If an existing `.venv` uses a different Python version, setup stops instead of deleting or replacing it. The pinned baseline is Python 3.14, Java 17, and PySpark 4.2.0.
 
 ## Important Windows note
 
