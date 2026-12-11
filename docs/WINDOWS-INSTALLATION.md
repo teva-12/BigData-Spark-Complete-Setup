@@ -1,10 +1,10 @@
 # Windows installation
 
-Run `setup.bat` from the repository root. It uses winget to install Python 3.12 and Eclipse Temurin JDK 17, creates a local `.venv`, installs dependencies, registers a Jupyter kernel, and tests Spark RDD, DataFrame, and SQL operations.
+Run `setup.bat` from the repository root. It uses winget to install Python 3.14 and Eclipse Temurin JDK 17, creates a local `.venv`, installs dependencies, registers a Jupyter kernel, and tests Spark RDD, DataFrame, and SQL operations.
 
 ## Manual prerequisites
 If winget is unavailable:
-1. Install 64-bit Python 3.12 from https://www.python.org/downloads/ and enable the Python launcher.
+1. Install 64-bit Python 3.14 from https://www.python.org/downloads/ and enable the Python launcher.
 2. Install Eclipse Temurin JDK 17 from https://adoptium.net/temurin/releases/?version=17.
 3. Open a new PowerShell window and rerun `setup.bat`.
 
