@@ -4,7 +4,7 @@ A repeatable local Apache Spark + PySpark environment for Windows 10/11 x64, des
 
 ## Quick start
 
-Requirements: Windows 10/11 x64, Git, PowerShell, internet access, and winget (Windows App Installer).
+Requirements: Windows 10/11 x64, Git, PowerShell, and internet access. winget (Windows App Installer) is used to install Python/Java automatically when they are missing; it is not required if both prerequisites are already installed.
 
 Open PowerShell and run:
 
@@ -14,7 +14,7 @@ cd BigData-Spark-Complete-Setup
 .\setup.bat
 ```
 
-The setup installs Python 3.14 and Eclipse Temurin JDK 17 when missing, creates a project-local `.venv`, installs pinned PySpark/Jupyter dependencies, registers a Jupyter kernel, and runs RDD, DataFrame, and Spark SQL checks. If Python or Java was just installed and is not visible yet, close PowerShell, open a new window, and rerun `setup.bat`.
+The setup installs Python 3.14 and Eclipse Temurin JDK 17 through winget when missing (or uses manually installed prerequisites), creates a project-local `.venv`, installs pinned PySpark/Jupyter dependencies, registers a Jupyter kernel, and runs RDD, DataFrame, and Spark SQL checks. If Python or Java was just installed and is not visible yet, close PowerShell, open a new window, and rerun `setup.bat`.
 
 Run `verify.bat` any time to validate the project environment. Start Jupyter Lab with:
 
