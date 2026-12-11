@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   spark-smoke-test:
     runs-on: windows-latest
@@ -20,21 +23,30 @@ jobs:
           python-version: "3.12"
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Install dependencies
+        shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r config/requirements.txt
+          $env:PYSPARK_PYTHON = (Get-Command python).Source
+          $env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
+          "PYSPARK_PYTHON=$env:PYSPARK_PYTHON" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Verify Spark RDD, DataFrame, and SQL
         shell: pwsh
         run: |
+          $env:PYSPARK_PYTHON = (Get-Command python).Source
+          $env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
           $test = @'
+          import os, sys
           from pyspark.sql import SparkSession
+          print("Python:", sys.executable)
+          print("Worker Python:", os.environ["PYSPARK_PYTHON"])
           spark = SparkSession.builder.master("local[2]").appName("CI").config("spark.ui.enabled", "false").getOrCreate()
           try:
               assert spark.sparkContext.parallelize([1, 2, 3]).map(lambda x: x * 2).collect() == [2, 4, 6]
@@ -46,5 +58,5 @@ jobs:
           finally:
               spark.stop()
           '@
-          Set-Content -Path smoke_test.py -Value $test
+          Set-Content -Path smoke_test.py -Value $test -Encoding utf8
           python smoke_test.py
