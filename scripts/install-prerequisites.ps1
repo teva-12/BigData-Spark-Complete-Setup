@@ -3,13 +3,13 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "winget not
 
 $pythonOk = $false
 try {
-  $v = & py -3.12 -c "import sys; print(sys.version_info.major, sys.version_info.minor)" 2>$null
-  if ($LASTEXITCODE -eq 0 -and $v -match "^3 12") { $pythonOk = $true }
+  $v = & py -3.14 -c "import sys; print(sys.version_info.major, sys.version_info.minor)" 2>$null
+  if ($LASTEXITCODE -eq 0 -and $v -match "^3 14") { $pythonOk = $true }
 } catch {}
 if (-not $pythonOk) {
-  Write-Host "Installing Python 3.12..."
-  & winget install --id Python.Python.3.12 --exact --silent --accept-package-agreements --accept-source-agreements
-  if ($LASTEXITCODE -ne 0) { throw "Python installation failed. Install Python 3.12 from python.org and retry." }
+  Write-Host "Installing Python 3.14..."
+  & winget install --id Python.Python.3.14 --exact --silent --accept-package-agreements --accept-source-agreements
+  if ($LASTEXITCODE -ne 0) { throw "Python installation failed. Install 64-bit Python 3.14 from python.org and retry." }
 }
 
 $javaOk = $false
@@ -29,4 +29,4 @@ if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
 }
 $javaText = (& java -version 2>&1 | Out-String)
 if ($javaText -notmatch 'version "17\.') { throw "Java 17 is required. Detected: $javaText" }
-Write-Host "Python 3.12 and Java 17 are available." -ForegroundColor Green
+Write-Host "Python 3.14 and Java 17 are available." -ForegroundColor Green
