@@ -24,7 +24,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Set up Java 17
         uses: actions/setup-java@v5
@@ -48,11 +48,13 @@ jobs:
           $env:PYSPARK_PYTHON = (Get-Command python).Source
           $env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
           $test = @'
-          import os, sys
+          import os, sys, pyspark
           from pyspark.sql import SparkSession
           print("Python:", sys.executable)
+          print("PySpark:", pyspark.__version__)
           print("Worker Python:", os.environ["PYSPARK_PYTHON"])
-          spark = SparkSession.builder.master("local[2]").appName("CI").config("spark.ui.enabled", "false").getOrCreate()
+          assert pyspark.__version__ == "4.2.0", pyspark.__version__
+          spark = SparkSession.builder.master("local[2]").appName("CI").config("spark.ui.enabled", "false").config("spark.python.worker.faulthandler.enabled", "true").getOrCreate()
           try:
               assert spark.sparkContext.parallelize([1, 2, 3]).map(lambda x: x * 2).collect() == [2, 4, 6]
               df = spark.createDataFrame([(1, "a"), (2, "b")], ["id", "name"])
